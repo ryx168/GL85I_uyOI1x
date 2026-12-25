@@ -105,3 +105,16 @@ jobs:
           gh release create "$tag" renders/ai-daily.mp4 renders/contact-sheet.jpg \
             --title "AI 日报 render $tag" \
             --notes "Rendered from ${{ github.sha }} at quality ${{ inputs.quality || 'high' }}."
+
+      - name: Refresh demo page (gh-pages)
+        run: |
+          git fetch --depth 1 origin gh-pages
+          git worktree add pages origin/gh-pages
+          ffmpeg -v error -y -i renders/ai-daily.mp4 -c copy -movflags +faststart pages/ai-daily.mp4
+          ffmpeg -v error -y -ss 41 -i renders/ai-daily.mp4 -frames:v 1 -vf scale=1280:-1 -q:v 3 pages/poster.jpg
+          cd pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai-daily.mp4 poster.jpg
+          git commit -m "Demo page: video from run-${{ github.run_number }}" || exit 0
+          git push origin HEAD:gh-pages

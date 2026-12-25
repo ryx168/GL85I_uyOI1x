@@ -1,5 +1,7 @@
 # AI 日报 — news-broadcast video, rendered on GitHub Actions
 
+**Demo:** https://ryx168.github.io/GL85I_uyOI1x/
+
 A 新闻联播-style "AI Daily" episode (1920×1080, ~2 min 48 s) generated entirely from code:
 
 - `tpl/index.tpl.html` — the [HyperFrames](https://hyperframes.heygen.com) composition: 9 scenes,
@@ -10,7 +12,8 @@ A 新闻联播-style "AI Daily" episode (1920×1080, ~2 min 48 s) generated enti
   writes `index.html`. The mp3 cache under `assets/vo/cache/` is committed so the build also works
   without reaching Microsoft's TTS endpoint.
 - `.github/workflows/render.yml` — every push to `main` (or *Run workflow*) builds, lints, renders
-  and publishes `ai-daily.mp4` + a contact sheet as a Release `run-<n>` and as artifacts.
+  and publishes `ai-daily.mp4` + a contact sheet as a Release `run-<n>` and as artifacts, then
+  refreshes the demo page on the `gh-pages` branch.
 
 Lead story: Autor et al., *Does AI Assistance Enhance or Erode Expertise?*, NBER Working Paper 35720.
 
