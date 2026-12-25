@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 日报 · Demo</title>
+<style>
+  :root { --bg:#0a1428; --panel:#172446; --fg:#f4f6fb; --muted:#bcc5da; --accent:#f5b400; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:32px 20px 48px; }
+  .tag { display:inline-flex; align-items:stretch; margin-bottom:18px; font-weight:800; }
+  .tag b { background:var(--accent); color:var(--bg); padding:6px 14px; }
+  .tag span { background:rgba(255,255,255,.1); padding:6px 14px; font-weight:700; }
+  h1 { font-size:clamp(24px,4vw,40px); margin:0 0 8px; }
+  p { color:var(--muted); line-height:1.6; margin:0 0 20px; }
+  video { width:100%; aspect-ratio:16/9; background:#000; border-radius:12px; display:block; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+  .links { margin-top:20px; display:flex; flex-wrap:wrap; gap:12px; }
+  .links a { color:var(--bg); background:var(--accent); text-decoration:none; font-weight:700; padding:10px 16px; border-radius:8px; }
+  .links a.alt { color:var(--fg); background:var(--panel); }
+</style>
+</head>
+<body>
+<main>
+  <div class="tag"><b>AI 日报</b><span>DEMO</span></div>
+  <h1>133 位专利律师实验：同样用 AI，老手增强、新人分化</h1>
+  <p>新闻联播风格的 AI 日报，2 分 48 秒，1080p。画面、配音和字幕全部由代码生成，并在 GitHub Actions 上渲染。</p>
+  <video controls playsinline preload="metadata" poster="poster.jpg">
+    <source src="ai-daily.mp4" type="video/mp4">
+  </video>
+  <div class="links">
+    <a href="ai-daily.mp4" download>下载 MP4</a>
+    <a class="alt" href="https://github.com/ryx168/GL85I_uyOI1x">源代码</a>
+    <a class="alt" href="https://github.com/ryx168/GL85I_uyOI1x/releases">全部版本</a>
+  </div>
+</main>
+</body>
+</html>
